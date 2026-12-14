@@ -93,49 +93,58 @@ export default function HomePage() {
             </div>
           </div>
         </section>
-      </main>
 
-      {/* 4. Bagian kontak hijau tua dengan satu CTA WhatsApp */}
-      <footer className="contact" aria-labelledby="kontak-heading">
-        <div className="container contact__inner">
-          <h2 id="kontak-heading" className="contact__title">
-            Tertarik mencoba Inthanon?
-          </h2>
-          <p className="contact__description">
-            Panen kami hadir bertahap dalam jumlah terbatas. Tanyakan jadwal
-            panen dan ketersediaan buah terbaru langsung melalui WhatsApp.
-          </p>
+        {/* 4. Bagian kontak hijau tua dengan satu CTA WhatsApp */}
+        <section className="contact" aria-labelledby="kontak-heading">
+          <div className="container contact__inner">
+            <h2 id="kontak-heading" className="contact__title">
+              Tertarik mencoba Inthanon?
+            </h2>
+            <p className="contact__description">
+              Panen kami hadir bertahap dalam jumlah terbatas. Tanyakan jadwal
+              panen dan ketersediaan buah terbaru langsung melalui WhatsApp.
+            </p>
 
-          <div className="contact__action">
-            {whatsappUrl ? (
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="cta-button"
-              >
-                <span>Tanya ketersediaan</span>
-                <span className="cta-button__arrow" aria-hidden="true">
-                  &rarr;
-                </span>
-              </a>
-            ) : (
-              <>
-                <button
-                  type="button"
-                  disabled
-                  className="cta-button cta-button--disabled"
-                  aria-describedby="cta-status-note"
+            <div className="contact__action">
+              {whatsappUrl ? (
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="cta-button"
                 >
                   <span>Tanya ketersediaan</span>
-                </button>
-                <p id="cta-status-note" className="contact__status">
-                  Kontak WhatsApp belum tersedia saat ini. Silakan kembali
-                  beberapa saat lagi untuk menanyakan ketersediaan panen.
-                </p>
-              </>
-            )}
+                  <span className="cta-button__arrow" aria-hidden="true">
+                    &rarr;
+                  </span>
+                </a>
+              ) : (
+                <>
+                  <button
+                    type="button"
+                    disabled
+                    className="cta-button cta-button--disabled"
+                    aria-describedby="cta-status-note"
+                  >
+                    <span>Tanya ketersediaan</span>
+                  </button>
+                  <p id="cta-status-note" className="contact__status">
+                    Kontak WhatsApp belum tersedia saat ini. Silakan kembali
+                    beberapa saat lagi untuk menanyakan ketersediaan panen.
+                  </p>
+                </>
+              )}
+            </div>
           </div>
+        </section>
+      </main>
+
+      {/* 5. Footer minimalis senada bagian kontak */}
+      <footer className="site-footer">
+        <div className="container site-footer__inner">
+          <p className="site-footer__copyright">
+            &copy; {new Date().getFullYear()} Athalla Farm.
+          </p>
         </div>
       </footer>
     </div>

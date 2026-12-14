@@ -1,20 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
+import { Source_Sans_3 } from "next/font/google";
 import "./globals.css";
 
-const cormorantGaramond = Cormorant_Garamond({
+const sourceSans3 = Source_Sans_3({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
   display: "swap",
-  variable: "--font-cormorant",
-});
-
-const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  display: "swap",
-  variable: "--font-jakarta",
+  variable: "--font-source-sans",
 });
 
 function resolveSiteUrl(): URL {
@@ -77,10 +68,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="id"
-      className={`${cormorantGaramond.variable} ${plusJakartaSans.variable}`}
-    >
+    <html lang="id" className={sourceSans3.variable}>
       <body>{children}</body>
     </html>
   );

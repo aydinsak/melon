@@ -1,11 +1,10 @@
-const DEFAULT_WHATSAPP_MESSAGE =
-  "Halo Athalla Farm, saya ingin menanyakan ketersediaan Melon Inthanon.";
-
 /**
  * Normalizes NEXT_PUBLIC_WHATSAPP_NUMBER into an international digits-only format
  * suitable for https://wa.me/<number>. Returns null when unset or invalid.
  */
-export function normalizeWhatsAppNumber(rawNumber: string | undefined): string | null {
+export function normalizeWhatsAppNumber(
+  rawNumber: string | undefined,
+): string | null {
   if (!rawNumber) {
     return null;
   }
@@ -33,13 +32,11 @@ export function normalizeWhatsAppNumber(rawNumber: string | undefined): string |
 
 export function getWhatsAppInquiryUrl(
   rawNumber: string | undefined = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER,
-  message: string = DEFAULT_WHATSAPP_MESSAGE,
 ): string | null {
   const normalized = normalizeWhatsAppNumber(rawNumber);
   if (!normalized) {
     return null;
   }
 
-  const params = new URLSearchParams({ text: message });
-  return `https://wa.me/${normalized}?${params.toString()}`;
+  return `https://wa.me/${normalized}`;
 }
