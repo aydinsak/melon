@@ -1,0 +1,432 @@
+:root {
+  --color-cream: #faf8f2;
+  --color-cream-subtle: #f2eee3;
+  --color-forest: #173324;
+  --color-forest-hover: #214532;
+  --color-ink-muted: #46574d;
+  --color-cream-muted: rgba(250, 248, 242, 0.84);
+  --color-cream-soft: rgba(250, 248, 242, 0.68);
+  --color-line-light: rgba(23, 51, 36, 0.12);
+  --color-focus-on-light: #173324;
+  --color-focus-on-dark: #f2d07a;
+
+  --container-max: 78rem;
+  --container-gutter: clamp(1.25rem, 4vw, 4rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--color-cream);
+  color: var(--color-forest);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-cream);
+  color: var(--color-forest);
+  font-family: var(--font-jakarta), system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  font-size: 1rem;
+  line-height: 1.65;
+  text-align: start;
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: break-word;
+}
+
+img {
+  display: block;
+  max-inline-size: 100%;
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-family: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+figure {
+  margin: 0;
+}
+
+main:focus {
+  outline: none;
+}
+
+.page-shell {
+  min-block-size: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-shell > main {
+  flex: 1 0 auto;
+}
+
+.container {
+  inline-size: min(100% - (var(--container-gutter) * 2), var(--container-max));
+  margin-inline: auto;
+}
+
+/* Skip link for keyboard navigation */
+.skip-link {
+  position: fixed;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 50;
+  padding: 0.625rem 1rem;
+  border-radius: 999px;
+  background-color: var(--color-forest);
+  color: var(--color-cream);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  transform: translateY(-200%);
+  transition: transform 150ms ease;
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 3px solid var(--color-focus-on-dark);
+  outline-offset: 3px;
+}
+
+/* 1. Header krem dengan teks Athalla Farm di kiri */
+.site-header {
+  background-color: var(--color-cream);
+  border-block-end: 1px solid var(--color-line-light);
+}
+
+.site-header__inner {
+  min-block-size: 4.5rem;
+  display: flex;
+  align-items: center;
+  padding-block: 1rem;
+}
+
+.brand-wordmark {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: clamp(1.375rem, 1.2rem + 0.55vw, 1.625rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  color: var(--color-forest);
+}
+
+/* 2. Hero dengan foto greenhouse di kanan & gradasi hijau tua di kiri */
+.hero {
+  position: relative;
+  background-color: var(--color-forest);
+  color: var(--color-cream);
+  overflow: clip;
+}
+
+/* Desktop hero photo layer hidden on narrow screens where art-directed mobile crop renders */
+.hero__media {
+  display: none;
+}
+
+.hero__content {
+  position: relative;
+  z-index: 2;
+  padding-block-start: clamp(3rem, 8vw, 4.25rem);
+  padding-block-end: clamp(2rem, 5vw, 2.75rem);
+}
+
+.hero__copy {
+  inline-size: 100%;
+  max-inline-size: 32rem;
+  min-inline-size: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.125rem;
+}
+
+.hero__title {
+  font-size: clamp(2.5rem, 1.95rem + 2.4vw, 4.35rem);
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  color: var(--color-cream);
+}
+
+.hero__description {
+  max-inline-size: 40ch;
+  font-size: clamp(0.95rem, 0.9rem + 0.25vw, 1.0625rem);
+  line-height: 1.7;
+  color: var(--color-cream-muted);
+}
+
+/* Mobile art-directed greenhouse crop so whole golden melon stays fully visible */
+.hero__mobile-media {
+  position: relative;
+  inline-size: 100%;
+  aspect-ratio: 620 / 560;
+  background-color: var(--color-forest);
+}
+
+.hero__mobile-media::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 30%;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    #173324 0%,
+    rgba(23, 51, 36, 0.72) 45%,
+    rgba(23, 51, 36, 0) 100%
+  );
+}
+
+.hero__mobile-image {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: 56% 74%;
+}
+
+@media (min-width: 768px) {
+  .hero {
+    min-block-size: clamp(35rem, 62dvh, 45rem);
+    display: grid;
+    align-items: center;
+  }
+
+  .hero__media {
+    display: block;
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    inline-size: 72%;
+    z-index: 1;
+  }
+
+  .hero__image--desktop {
+    object-fit: cover;
+    object-position: 74% 66%;
+  }
+
+  .hero__scrim {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      #173324 0%,
+      #173324 14%,
+      rgba(23, 51, 36, 0.94) 26%,
+      rgba(23, 51, 36, 0.72) 40%,
+      rgba(23, 51, 36, 0.28) 58%,
+      rgba(23, 51, 36, 0.04) 76%,
+      rgba(23, 51, 36, 0) 100%
+    );
+  }
+
+  .hero__content {
+    padding-block: clamp(4.5rem, 8vw, 6.5rem);
+  }
+
+  .hero__copy {
+    max-inline-size: 34rem;
+    gap: 1.375rem;
+  }
+
+  .hero__mobile-media {
+    display: none;
+  }
+}
+
+@media (min-width: 1200px) {
+  .hero__media {
+    inline-size: 68%;
+  }
+
+  .hero__image--desktop {
+    object-position: 76% 68%;
+  }
+}
+
+/* 3. Blok "Kenali Inthanon" dengan foto detail di kiri & teks di kanan */
+.about {
+  background-color: var(--color-cream);
+  padding-block: clamp(4.5rem, 9vw, 8.5rem);
+}
+
+.about__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2.25rem, 5vw, 5.5rem);
+  align-items: center;
+}
+
+.about__figure {
+  inline-size: 100%;
+  min-inline-size: 0;
+  aspect-ratio: 450 / 520;
+  background-color: var(--color-cream-subtle);
+  border-radius: 0.25rem;
+  overflow: clip;
+}
+
+.about__image {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: 50% 48%;
+}
+
+.about__body {
+  min-inline-size: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  align-content: start;
+}
+
+.about__title {
+  font-size: clamp(2rem, 1.55rem + 1.8vw, 3.125rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--color-forest);
+}
+
+.about__text {
+  max-inline-size: 54ch;
+  font-size: clamp(0.95rem, 0.91rem + 0.2vw, 1.0625rem);
+  line-height: 1.75;
+  color: var(--color-ink-muted);
+}
+
+@media (min-width: 768px) {
+  .about__grid {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  }
+
+  .about__figure {
+    max-inline-size: 32rem;
+  }
+}
+
+/* 4. Bagian kontak hijau tua dengan satu CTA */
+.contact {
+  background-color: var(--color-forest);
+  color: var(--color-cream);
+  padding-block: clamp(4.75rem, 9.5vw, 8rem);
+}
+
+.contact__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .contact__inner {
+    justify-items: center;
+    text-align: center;
+  }
+}
+
+.contact__title {
+  font-size: clamp(2rem, 1.55rem + 1.9vw, 3.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--color-cream);
+}
+
+.contact__description {
+  max-inline-size: 46ch;
+  font-size: clamp(0.95rem, 0.91rem + 0.2vw, 1.0625rem);
+  line-height: 1.7;
+  color: var(--color-cream-muted);
+}
+
+.contact__action {
+  margin-block-start: 0.75rem;
+  display: grid;
+  justify-items: inherit;
+  gap: 0.875rem;
+}
+
+.cta-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-block-size: 3rem;
+  padding-block: 0.875rem;
+  padding-inline: 1.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-cream);
+  background-color: var(--color-cream);
+  color: var(--color-forest);
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease,
+    border-color 160ms ease, transform 160ms ease;
+}
+
+.cta-button:hover:not(:disabled) {
+  background-color: var(--color-cream-subtle);
+  border-color: var(--color-cream-subtle);
+}
+
+.cta-button:focus-visible {
+  outline: 3px solid var(--color-focus-on-dark);
+  outline-offset: 4px;
+}
+
+.cta-button__arrow {
+  transition: transform 160ms ease;
+}
+
+.cta-button:hover .cta-button__arrow {
+  transform: translateX(3px);
+}
+
+.cta-button--disabled,
+.cta-button:disabled {
+  background-color: rgba(250, 248, 242, 0.14);
+  border-color: rgba(250, 248, 242, 0.28);
+  color: rgba(250, 248, 242, 0.62);
+  cursor: not-allowed;
+}
+
+.contact__status {
+  max-inline-size: 44ch;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--color-cream-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skip-link,
+  .cta-button,
+  .cta-button__arrow {
+    transition: none;
+  }
+
+  .cta-button:hover .cta-button__arrow {
+    transform: none;
+  }
+}
