@@ -64,11 +64,11 @@ export default function HomePage() {
           <div className="container about__grid">
             <figure className="about__figure">
               <Image
-                src="/images/inthanon-detail.jpg"
-                alt="Detail buah Melon Inthanon utuh berkulit kuning keemasan dengan jaring halus yang menggantung di batang tanaman greenhouse"
-                width={450}
-                height={520}
-                sizes="(min-width: 900px) 44vw, (min-width: 768px) 46vw, 100vw"
+                src="/images/inthanon-harvest.webp"
+                alt="Melon Inthanon berkulit kuning keemasan dan berjaring, dipegang dengan tangan di dalam greenhouse"
+                width={1086}
+                height={1448}
+                sizes="(min-width: 1024px) 26rem, (min-width: 768px) 40vw, (min-width: 480px) 26rem, calc(100vw - 4rem)"
                 className="about__image"
               />
             </figure>
@@ -139,12 +139,22 @@ export default function HomePage() {
         </section>
       </main>
 
-      {/* 5. Footer minimalis senada bagian kontak */}
+      {/* 5. Footer minimalis senada bagian kontak dengan stempel logo */}
       <footer className="site-footer">
         <div className="container site-footer__inner">
-          <p className="site-footer__copyright">
-            &copy; {new Date().getFullYear()} Athalla Farm.
-          </p>
+          <div className="site-footer__brand">
+            <Image
+              src="/images/athalla-farm-badge.png"
+              alt="Logo Athalla Farm — Premium Melon Inthanon"
+              width={48}
+              height={48}
+              sizes="48px"
+              className="site-footer__badge"
+            />
+            <p className="site-footer__copyright">
+              &copy; {new Date().getFullYear()} Athalla Farm.
+            </p>
+          </div>
         </div>
       </footer>
     </div>

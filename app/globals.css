@@ -273,18 +273,19 @@ main:focus {
 
 .about__figure {
   inline-size: 100%;
-  min-inline-size: 0;
-  aspect-ratio: 450 / 520;
-  background-color: var(--color-cream-subtle);
+  max-inline-size: 28rem;
+  justify-self: center;
+  padding: clamp(0.625rem, 1.6vw, 1.25rem);
+  border: 1px solid #ded7c6;
   border-radius: 0.25rem;
-  overflow: clip;
+  background-color: #fffdf7;
+  box-shadow: 0 0.75rem 2rem rgb(23 51 36 / 10%);
 }
 
 .about__image {
+  display: block;
   inline-size: 100%;
-  block-size: 100%;
-  object-fit: cover;
-  object-position: 50% 48%;
+  block-size: auto;
 }
 
 .about__body {
@@ -315,7 +316,7 @@ main:focus {
   }
 
   .about__figure {
-    max-inline-size: 32rem;
+    justify-self: start;
   }
 }
 
@@ -424,7 +425,21 @@ main:focus {
 }
 
 .site-footer__inner {
-  padding-block: clamp(1.5rem, 3vw, 2rem);
+  padding-block: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.site-footer__brand {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.875rem;
+}
+
+.site-footer__badge {
+  inline-size: 3rem;
+  block-size: 3rem;
+  flex-shrink: 0;
+  object-fit: contain;
 }
 
 .site-footer__copyright {
@@ -434,8 +449,8 @@ main:focus {
 }
 
 @media (min-width: 768px) {
-  .site-footer__copyright {
-    text-align: center;
+  .site-footer__brand {
+    justify-content: center;
   }
 }
 
