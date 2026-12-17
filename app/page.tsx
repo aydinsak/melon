@@ -26,7 +26,8 @@ export default function HomePage() {
               alt=""
               fill
               priority
-              sizes="(min-width: 768px) 72vw, 1px"
+              quality={90}
+              sizes="(min-width: 1200px) 68vw, (min-width: 768px) 72vw, 1px"
               className="hero__image hero__image--desktop"
             />
             <div className="hero__scrim" />
@@ -50,9 +51,10 @@ export default function HomePage() {
             <Image
               src="/images/hero-greenhouse-mobile.jpg"
               alt="Deretan tanaman dan buah Melon Inthanon kuning keemasan di dalam greenhouse Athalla Farm"
-              width={620}
-              height={720}
+              width={864}
+              height={1152}
               priority
+              quality={90}
               sizes="100vw"
               className="hero__mobile-image"
             />
