@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Source_Sans_3 } from "next/font/google";
+import { SiteFooter } from "@/components/SiteFooter";
+import { SiteHeader } from "@/components/SiteHeader";
 import "./globals.css";
 
 const sourceSans3 = Source_Sans_3({
@@ -27,7 +29,7 @@ function resolveSiteUrl(): URL {
   return new URL("http://localhost:3000");
 }
 
-const SITE_TITLE = "Athalla Farm — Melon Inthanon dari Kebun Keluarga";
+const SITE_TITLE = "Athalla Farm | Melon Inthanon dari Kebun Keluarga";
 const SITE_DESCRIPTION =
   "Kebun keluarga Athalla Farm yang berfokus pada budidaya satu varietas pilihan, Melon Inthanon. Tanyakan ketersediaan panen terbaru melalui WhatsApp.";
 
@@ -69,7 +71,18 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="id" className={sourceSans3.variable}>
-      <body>{children}</body>
+      <body>
+        <div className="page-shell">
+          <a className="skip-link" href="#konten-utama">
+            Langsung ke konten utama
+          </a>
+          <SiteHeader />
+          <main id="konten-utama" tabIndex={-1}>
+            {children}
+          </main>
+          <SiteFooter />
+        </div>
+      </body>
     </html>
   );
 }
