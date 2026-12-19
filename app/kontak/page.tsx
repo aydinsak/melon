@@ -5,11 +5,26 @@ import { getWhatsAppInquiryUrl } from "@/lib/whatsapp";
 export const metadata: Metadata = {
   title: "Kontak & Lokasi — Athalla Farm",
   description:
-    "Tanyakan ketersediaan panen Melon Inthanon Athalla Farm melalui WhatsApp dan lihat lokasi greenhouse kami di Pamanukan, Subang, Jawa Barat.",
+    "Tanyakan ketersediaan Melon Inthanon Athalla Farm melalui WhatsApp dan lihat lokasi greenhouse kami di Pamanukan, Subang, Jawa Barat.",
   openGraph: {
     title: "Kontak & Lokasi — Athalla Farm",
     description:
-      "Tanyakan ketersediaan panen Melon Inthanon Athalla Farm melalui WhatsApp dan lihat lokasi greenhouse kami di Pamanukan, Subang, Jawa Barat.",
+      "Tanyakan ketersediaan Melon Inthanon Athalla Farm melalui WhatsApp dan lihat lokasi greenhouse kami di Pamanukan, Subang, Jawa Barat.",
+    images: [
+      {
+        url: "/images/og-athalla-farm.jpg?v=2",
+        width: 1200,
+        height: 630,
+        alt: "Melon Inthanon dari Athalla Farm di dalam greenhouse keluarga",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Kontak & Lokasi — Athalla Farm",
+    description:
+      "Tanyakan ketersediaan Melon Inthanon Athalla Farm melalui WhatsApp dan lihat lokasi greenhouse kami di Pamanukan, Subang, Jawa Barat.",
+    images: ["/images/og-athalla-farm.jpg?v=2"],
   },
 };
 

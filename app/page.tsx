@@ -11,7 +11,7 @@ export default function HomePage() {
             src="/images/hero-greenhouse-desktop.jpg"
             alt=""
             fill
-            priority
+            preload
             quality={90}
             sizes="(min-width: 1200px) 68vw, (min-width: 768px) 72vw, 1px"
             className="hero__image hero__image--desktop"
@@ -41,7 +41,7 @@ export default function HomePage() {
             alt="Deretan tanaman dan buah Melon Inthanon kuning keemasan di dalam greenhouse Athalla Farm"
             width={864}
             height={1152}
-            priority
+            preload
             quality={90}
             sizes="100vw"
             className="hero__mobile-image"

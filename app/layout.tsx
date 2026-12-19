@@ -29,9 +29,10 @@ function resolveSiteUrl(): URL {
   return new URL("http://localhost:3000");
 }
 
-const SITE_TITLE = "Athalla Farm | Melon Inthanon dari Kebun Keluarga";
+const SITE_TITLE = "Athalla Farm";
 const SITE_DESCRIPTION =
-  "Kebun keluarga Athalla Farm yang berfokus pada budidaya satu varietas pilihan, Melon Inthanon. Tanyakan ketersediaan panen terbaru melalui WhatsApp.";
+  "Melon Inthanon dari Athalla Farm. Berbalut kulit kuning keemasan dengan daging buah hijau muda yang renyah dan menyegarkan.";
+const OG_IMAGE_URL = "/images/og-athalla-farm.jpg?v=2";
 
 export const metadata: Metadata = {
   metadataBase: resolveSiteUrl(),
@@ -45,10 +46,10 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/images/og-athalla-farm.jpg",
+        url: OG_IMAGE_URL,
         width: 1200,
         height: 630,
-        alt: "Greenhouse Athalla Farm dengan buah Melon Inthanon kuning keemasan",
+        alt: "Melon Inthanon dari Athalla Farm di dalam greenhouse keluarga",
       },
     ],
   },
@@ -56,7 +57,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    images: ["/images/og-athalla-farm.jpg"],
+    images: [OG_IMAGE_URL],
   },
 };
 
